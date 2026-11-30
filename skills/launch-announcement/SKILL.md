@@ -1,48 +1,47 @@
 ---
 name: launch-announcement
-description: Turn raw pull requests, commit logs, and technical release specs into clear, customer-facing release announcements — unified changelogs, in-app notes, social launch posts, and internal team briefs. Use whenever shipping a release, feature launch, or weekly product roundup.
+description: Turn pull requests, commit logs, and engineering specs into plain-language customer changelogs, launch emails, social posts, and short internal team briefs. Use when shipping a release or weekly product update.
 ---
 
 # Product Launch & Release Announcement Writer
 
-Transform engineering output (PR titles, commits, technical specs) into honest, scannable, human-sounding release communications that lead with customer outcomes instead of internal implementation details.
+Turn engineering diffs into short, readable release notes that focus on what changed for the user instead of how the code was refactored.
 
 ## When to Use
 
-- Writing a weekly or versioned product changelog from merged PRs
-- Drafting a Tier 1/2 feature launch announcement across blog, email, and social channels
-- Producing a short internal enablement brief for sales, support, and customer success
+- Writing a versioned or weekly changelog from merged PRs
+- Drafting a feature launch post across blog, email, and social channels
+- Summarizing a release for sales, support, and customer success
 
 ## Core Rules
 
-1. **Outcome first, plumbing hidden.** Never expose internal refactors, migration names, feature-flag internals, or ticket IDs to customers unless the user directly experiences them.
-2. **Group by user workflow, not by commit order.** Merge 10 related PRs into 1 crisp story ("Faster collaborative editing on large tables") instead of 10 fragmented bullets.
-3. **One truth across channels.** Every claim must be backed by shipped behavior — never announce behind-a-flag or staging-only changes as live.
-4. **Zero AI-slop hype.** Ban words like *revolutionary, game-changing, supercharge, seamless, unleash, elevate, delve*. Show what changed and why it saves time.
+1. **Lead with user outcomes, hide internal plumbing.** Leave out refactors, migration filenames, feature-flag plumbing, and internal ticket IDs unless users feel the change directly.
+2. **Group by workflow, not commit order.** Roll 10 related PRs into 1 clear update ("Faster editing on large tables") instead of 10 tiny bullets.
+3. **Only announce what is live.** Never describe staged, behind-a-flag, or desktop-only changes as available to everyone without stating the exact scope.
+4. **Cut AI buzzwords.** Ban *revolutionary, game-changing, supercharge, seamless, unleash, elevate, delve, empower*. State what changed and why it matters.
 
 ## Workflow
 
-### Step 1: Triage Raw Changes
-Sort every PR/commit into four buckets:
-- **Headline (1–3 max)**: Meaningful new user-visible capability or workflow upgrade.
-- **Improvements**: Notable speed, UX, reliability, or quality-of-life upgrades.
-- **Fixes**: Customer-felt bug fixes (describe the resolved symptom, not the stack trace).
-- **Drop from external notes**: Internal refactors, CI/infra tweaks, hidden dark launches, test-only changes.
+### 1. Sort the Raw Changes
+Split every PR or commit into four buckets:
+- **Headlines (1–3 max)**: new user-visible capabilities worth opening with.
+- **Improvements**: faster workflows, UX polish, or reliability gains users will notice.
+- **Fixes**: bugs users actually hit (describe the symptom that is gone, not the stack trace).
+- **Drop**: internal refactors, CI/infra chores, test-only PRs, dark launches.
 
-### Step 2: Apply the "So What?" Rewrite
-For each external item, rewrite using:
-`[What you can do now / What got better] + [Concrete detail or example] + [Where to find it]`
+### 2. Rewrite Each Item for the Reader
+Follow a simple pattern: what you can do now + one concrete detail + where to find it.
 
-- Bad: *"Refactored workspace skill resolver to support public GitHub repository metadata ingestion."*
-- Good: *"Install public GitHub Skills directly in Skill Hub — paste any GitHub Skill URL and bind it to an Agent with pinned commit verification."*
+- Weak: *"Refactored workspace skill resolver to support public GitHub repository metadata ingestion."*
+- Better: *"Install public GitHub Skills directly in Skill Hub: paste any GitHub Skill URL and attach it to an Agent with pinned commit checks."*
 
-### Step 3: Produce Matched Deliverables
-Produce only the channels requested (default: Public Changelog + Short Social Post):
-- **Public Changelog**: Headline summary (2–3 sentences), grouped sections (`New`, `Improved`, `Fixed`), plain language, scannable bold lead-ins.
-- **Launch Social Post (X / LinkedIn)**: 1 concrete problem hook → 2–3 specific shipped capabilities → clear CTA link. No emoji clutter.
-- **Internal Brief (if requested)**: What shipped, who cares, what changed in behavior/limits, 2–3 likely customer questions with short answers.
+### 3. Write Only the Requested Channels
+Default to a **Public Changelog** + a short **Social Post** unless asked for more:
+- **Public Changelog**: 2–3 sentence summary at the top, then grouped bullets (`New`, `Improved`, `Fixed`) with bold lead-ins.
+- **Social Post (X / LinkedIn)**: one concrete problem up front, 2–3 shipped specifics, and a direct link. Skip emoji walls.
+- **Internal Brief (on request)**: what shipped, who cares, any behavior or limit changes, and 2–3 likely customer questions with short answers.
 
-## Quality Gate Before Finishing
-- Can a busy user understand the whole release in under 30 seconds?
-- Did every internal-only commit stay out of the customer changelog?
-- Are all version numbers, URLs, and availability boundaries accurate?
+## Final Check
+- Can a busy user scan the whole release in under 30 seconds?
+- Are all internal-only commits out of the customer changelog?
+- Are version numbers, URLs, and availability scopes exact?

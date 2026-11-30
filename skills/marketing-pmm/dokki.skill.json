@@ -1,17 +1,8 @@
 {
   "schema_version": 1,
-  "id": "marketing-pmm",
-  "display_name": "Product Marketing (PMM)",
+  "slug": "marketing-pmm",
   "version": "1.0.0",
-  "entrypoint": "SKILL.md",
-  "protocol": "dokki-pmm@1",
-  "execution": "instructions_only",
-  "capabilities": [],
-  "network": "none",
-  "secrets": [],
-  "quick_command": {
-    "label": "写版本更新公告",
-    "requires_destination": false,
-    "invocation": "打开 Product Marketing (PMM) Skill 并读取 references/release-communications.md。先读取指定范围的 R&D 发版包与营销上下文，核实哪些能力已全量上线、哪些仍在开关后，再输出分级版本更新公告草稿与宣称漂移清单，并完成对应语言 Humanizer 润色与限制词核对。"
-  }
+  "description": "Product Marketing (PMM) workflow for positioning, release announcements, launch GTM plans, competitive battlecards, and post-release claim-drift audits.",
+  "execution_mode": "instructions_only",
+  "license": "MIT"
 }

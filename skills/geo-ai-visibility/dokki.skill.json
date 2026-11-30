@@ -2,7 +2,7 @@
   "schema_version": 1,
   "slug": "geo-ai-visibility",
   "version": "1.0.0",
-  "description": "Design reproducible GEO prompt panels and audit pages for AI answer-engine clarity, entity disambiguation, and citation readiness without overclaiming visibility.",
+  "description": "Build reproducible AI search prompt panels and audit pages for entity clarity, factual density, and citation readiness.",
   "execution_mode": "instructions_only",
   "license": "MIT"
 }

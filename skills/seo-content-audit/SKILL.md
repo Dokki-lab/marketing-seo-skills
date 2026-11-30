@@ -1,61 +1,59 @@
 ---
 name: seo-content-audit
-description: Audit web pages, blog posts, and documentation for technical and editorial SEO — search intent alignment, title/meta/canonical/schema hygiene, internal link structure, keyword cannibalization, and prioritized fixes. Use when evaluating existing URLs, diagnosing organic traffic drops, or preparing content for publication.
+description: Audit landing pages, blog posts, and docs for technical and editorial SEO. Checks indexability, canonical tags, search-intent fit, metadata, internal linking, and keyword cannibalization, then ranks concrete fixes by impact.
 ---
 
 # SEO Content Audit
 
-Run an evidence-backed technical and editorial SEO audit on one URL, a site section, or a content cluster. Every finding must tie to an observable defect and a concrete fix — never generic checklists or fabricated search metrics.
+Audit a single URL, a site section, or a content cluster and return concrete, observable defects in fix order. Skip generic checklists and never invent traffic or keyword numbers.
 
 ## When to Use
 
-- Auditing a landing page, comparison page, blog post, or directory before or after publishing
-- Diagnosing why a page is indexed but not ranking, or why impressions rose without clicks
-- Detecting keyword cannibalization across overlapping pages or query-parameter URLs
-- Prioritizing refresh vs. consolidate vs. redirect decisions across a content library
+- Reviewing a landing page, comparison page, blog post, or directory before or after launch
+- Diagnosing why an indexed page is not ranking, or why impressions rose while clicks stayed flat
+- Spotting duplicate query-parameter URLs or competing articles that split rankings
+- Deciding whether to refresh, merge, redirect, or leave a page alone
 
 ## Ground Rules
 
-1. **Never fabricate metrics.** If search volume, KD, impressions, or CTR are unavailable, mark them `unavailable` — never `0` or estimated guesses.
-2. **Audit against the live search intent.** Read the dominant page type (tool, directory, comparison, tutorial, documentation) and reader job before recommending structural changes.
-3. **One canonical owner per primary intent.** Flag query-parameter filters, duplicate tags, or competing blog posts that split authority.
-4. **Separate P0 blockers from editorial polish.** Crawl/index/canonical bugs outrank keyword density every time.
+1. **Never invent metrics.** If search volume, KD, impressions, or CTR are unavailable, write `unavailable`. Do not write `0` or guess.
+2. **Match what searchers actually expect.** Look at the dominant page format in live results (directory, comparison table, tool, tutorial, docs) before recommending a rewrite.
+3. **One canonical URL per primary intent.** Flag query-string filters, duplicate tag pages, and overlapping posts competing for the same query.
+4. **Fix crawl and canonical bugs before wordsmithing.** A broken canonical tag wipes out any headline polish.
 
-## Audit Workflow
+## Audit Steps
 
-### Step 1: Indexability & Canonical Check (P0)
-Inspect the target URL's HTML head, HTTP status, robots directives, and sitemap coverage:
-- HTTP status is `200` on canonical URL (no redirect chains, no soft-404).
-- `<link rel="canonical">` points to itself (not hardcoded to a parent directory when the page represents a distinct category or detail page).
-- `robots` meta and `robots.txt` do not accidentally block crawling or indexing.
-- Canonical URL appears in `sitemap.xml` with an accurate `lastmod`.
-- Hreflang / locale alternates (if multi-language) are reciprocal and use clean URLs.
+### 1. Indexability and Canonicals (P0)
+Inspect the page HTML head, HTTP status, robots directives, and sitemap:
+- Canonical URL returns HTTP `200` with no redirect loop or soft-404.
+- `<link rel="canonical">` points to the page itself, not hardcoded to a parent hub when the page represents a distinct category or item.
+- `robots` meta tags and `robots.txt` do not block crawling unintentionally.
+- Canonical URL appears in `sitemap.xml` with a real `lastmod`.
+- Multi-language alternates (`hreflang`), if used, are reciprocal and point to clean URLs.
 
-### Step 2: Search Intent & SERP Alignment (P0)
-- State the target query cluster and reader job in one sentence.
-- Check whether the page format matches what searchers expect (e.g., do not ship a 2,000-word essay when searchers want a scannable directory or comparison matrix).
-- Verify the **above-the-fold H1 + first 100 words** answer the core query directly without throat-clearing.
+### 2. Search Intent Fit (P0)
+- Write down the target query cluster and what the reader is trying to get done in one plain sentence.
+- Check whether the page format fits that job. Do not publish a 2,000-word essay when people want a filterable catalog or a side-by-side comparison.
+- Make sure the H1 and opening paragraph answer the main question right away.
 
-### Step 3: On-Page Metadata & Structured Data (P1)
-- **Title tag** (50–60 chars): primary topic upfront, clear differentiator, brand suffix.
-- **Meta description** (130–155 chars): concrete value proposition that earns the click; no boilerplate duplication across sibling pages.
-- **Heading hierarchy**: single `<h1>`, logical `<h2>`/`<h3>` structure reflecting real sub-questions.
-- **JSON-LD schema**: valid `CollectionPage`, `Article`, `SoftwareApplication`, `SoftwareSourceCode`, or `BreadcrumbList` matching visible page content (never mark up invisible claims).
+### 3. Metadata and Structured Data (P1)
+- **Title tag** (50–60 chars): put the main topic first, state what makes the page useful, and add the brand name at the end.
+- **Meta description** (130–155 chars): concrete summary that earns the click; avoid copy-pasting the same template across sibling pages.
+- **Headings**: one `<h1>`, with `<h2>`/`<h3>` sections answering real follow-up questions.
+- **JSON-LD**: valid `CollectionPage`, `Article`, `SoftwareApplication`, `SoftwareSourceCode`, or `BreadcrumbList` matching what is visible on the page.
 
-### Step 4: Internal Link Graph & Cannibalization (P1)
-- Check hub-and-spoke flow: Hub page → Category pages → Detail pages → back to Category & sibling pages.
-- Flag orphan pages (< 2 internal links pointing in) and dead-end pages (0 contextual links out).
-- Flag overlapping URLs targeting the same primary intent and recommend exactly one action: `Keep & differentiate`, `Merge + 301 redirect`, or `Canonicalize`.
+### 4. Internal Links and Cannibalization (P1)
+- Trace the hub-and-spoke path: Hub → Category page → Detail page → back to Category and sibling pages.
+- Call out orphan pages (fewer than 2 internal links in) and dead ends (no contextual links out).
+- When two URLs target the same query, recommend one clear move: `Keep & differentiate`, `Merge + 301 redirect`, or `Canonicalize`.
 
-### Step 5: Evidence & E-E-A-T Depth (P2)
-- Replace vague superlatives ("best-in-class", "seamless") with concrete proof: screenshots, benchmarks, exact file paths, version numbers, tradeoffs, and clear limitations.
-- Confirm publication/update dates and author/publisher provenance are visible.
+### 5. Substance and Proof (P2)
+- Cut vague praise ("best-in-class", "seamless") and replace it with verifiable detail: screenshots, exact file paths, version numbers, limits, and tradeoffs.
+- Check that publish/update dates and source provenance are visible.
 
 ## Output Format
 
-Deliver a concise report structured as:
-
-1. **Verdict (1–2 lines)**: Publish-ready / Fix P0 first / Consolidate.
-2. **Findings Table**: `Severity (P0/P1/P2) | Area | Observed Issue | Exact URL / Selector | Concrete Fix`
-3. **Recommended Metadata Rewrite** (if title/meta/H1 need work): exact copy with character counts.
-4. **Top 3 Actions in Execution Order**: smallest highest-leverage sequence first.
+1. **Verdict (1–2 lines)**: Ready to publish / Fix P0 first / Consolidate.
+2. **Findings Table**: `Severity (P0/P1/P2) | Area | Observed Issue | Exact URL or Selector | Fix`
+3. **Metadata Rewrites** (only if needed): exact title/description/H1 copy with character counts.
+4. **Top 3 Next Actions**: ordered by impact and effort.

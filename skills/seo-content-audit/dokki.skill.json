@@ -2,7 +2,7 @@
   "schema_version": 1,
   "slug": "seo-content-audit",
   "version": "1.0.0",
-  "description": "Audit web pages and content portfolios for search intent alignment, canonical/metadata hygiene, internal linking, cannibalization, and actionable prioritized fixes.",
+  "description": "Audit web pages and content clusters for indexability, canonicals, search-intent fit, internal links, and keyword cannibalization.",
   "execution_mode": "instructions_only",
   "license": "MIT"
 }

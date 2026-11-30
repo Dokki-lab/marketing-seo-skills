@@ -1,54 +1,54 @@
 ---
 name: geo-ai-visibility
-description: Audit and improve GEO (Generative Engine Optimization) and AEO (Answer Engine Optimization) readiness — design reproducible AI prompt panels, evaluate entity clarity, factual density, and citable structure, and score AI-answer accuracy without fabricating visibility claims. Use for AI search research, brand mention audits, or making documentation and comparison pages citation-ready.
+description: Audit and improve GEO (Generative Engine Optimization) and AEO readiness. Build reproducible AI prompt panels, check entity clarity and factual density, and fix citation gaps without fabricating visibility metrics.
 ---
 
 # GEO & AI Search Visibility Audit
 
-Make pages and repositories easy for AI answer engines (ChatGPT, Claude, Perplexity, Google AI Overviews) to retrieve, understand accurately, and cite — grounded in reproducible prompt evidence rather than guesswork.
+Make pages, docs, and GitHub repositories easy for AI answer engines (ChatGPT, Claude, Perplexity, Google AI Overviews) to retrieve, summarize accurately, and cite. Base every recommendation on observed prompts and page facts.
 
 ## When to Use
 
-- Designing a benchmark prompt panel to test how AI assistants describe or recommend a product
-- Auditing a landing page, docs page, comparison page, or GitHub README for AI citation readiness
-- Diagnosing why an AI model misstates pricing, capabilities, or positioning
-- Planning content updates that improve both organic search (SEO) and AI retrieval (GEO/AEO)
+- Testing how AI assistants currently describe or recommend a product
+- Checking whether a landing page, docs section, comparison page, or GitHub README is easy to cite accurately
+- Diagnosing why an AI model gets pricing, licensing, or feature boundaries wrong
+- Planning page updates that help both search rankings and AI retrieval
 
-## Core Principles
+## Core Rules
 
-1. **Never fabricate AI visibility scores.** A prompt panel not actually executed is a *hypothesis*, not a measurement. Always log date, model/engine, exact prompt, and observed citation URLs.
-2. **Clarity beats marketing prose.** Retrieval models extract concise, unambiguous definitions, comparison tables, and verifiable facts — not metaphors or slogans.
-3. **Entity consistency across surfaces.** Your website, docs, `llms.txt`, GitHub READMEs, and schema markup must agree on what the product is, who it serves, and what it integrates with.
+1. **Never fabricate visibility scores.** A prompt you have not actually run is a *hypothesis*, not a result. Log the date, model or engine, exact prompt, and any cited URLs.
+2. **Plain facts beat marketing prose.** Retrieval systems quote clear definitions, comparison tables, and exact specs. They ignore slogans.
+3. **Keep facts consistent everywhere.** Your homepage, docs, `llms.txt`, GitHub READMEs, and JSON-LD should agree on what the product does, who it is for, and what it integrates with.
 
 ## Workflow
 
-### Step 1: Build a Reproducible Prompt Panel (10–20 Prompts)
-Group prompts across four buyer intents (avoid brand-only vanity prompts):
+### 1. Build a Prompt Panel (10–20 Prompts)
+Cover four real buyer intents instead of brand-only vanity queries:
 - **Category discovery**: "What are the best open-source [category] tools for [use case]?"
-- **Problem / workflow**: "How do I [solve specific workflow] with [runtime/stack]?"
-- **Comparison / alternative**: "[Competitor] alternatives for [specific need]"
-- **Verification / pricing**: "Does [Brand] support [feature] and how is it licensed/priced?"
+- **Workflow / how-to**: "How do I [do specific task] with [stack/runtime]?"
+- **Alternative / comparison**: "[Competitor] alternatives for [specific need]"
+- **Fact check**: "Does [Brand] support [feature] and how is it licensed or priced?"
 
-Record each executed prompt in a reproducible table:
-`Prompt ID | Intent | Engine & Date | Mentioned? (Y/N) | Cited URL(s) | Factual Accuracy (Accurate / Partial / Wrong) | Missing Evidence`
+Track each run in a table:
+`Prompt ID | Intent | Engine & Date | Mentioned? (Y/N) | Cited URL(s) | Accuracy (Accurate / Partial / Wrong) | Missing Evidence`
 
-### Step 2: Audit Citation Readiness on Target Pages
-Check each canonical page against six high-signal GEO criteria:
-1. **Direct Answer Lead**: First paragraph cleanly defines the entity/topic in plain, quotable language ("X is a [category] that [concrete capability] for [audience].").
-2. **Atomic Facts & Specifications**: Exact supported runtimes, formats, licenses, limits, and architecture stated explicitly (easy to extract without hallucination).
-3. **Structured Comparison & Tables**: Tradeoffs, feature matrices, and "when to use vs. when not to use" sections in clean Markdown/HTML tables.
-4. **Canonical Source Provenance**: Links to primary docs, pinned GitHub repos, benchmarks, or public specifications.
-5. **Machine-Readable Surfaces**: Clean semantic HTML, valid JSON-LD, accessible `llms.txt` pointers, and public READMEs without auth walls.
-6. **Honest Boundaries**: Explicitly states limitations and non-goals — models trust and quote balanced sources far more reliably than hype.
+### 2. Check Citation Readiness on Target Pages
+Review each canonical URL against six checks:
+1. **Plain opening definition**: the first paragraph states what the thing is and what it does in one quotable sentence.
+2. **Explicit specs**: supported runtimes, file formats, license, pricing tiers, and hard limits are written out plainly.
+3. **Scannable tables**: feature matrices, tradeoffs, and "when to use vs. skip" guidance live in clean HTML or Markdown tables.
+4. **Primary source links**: links out to official docs, pinned GitHub repos, or specs.
+5. **Accessible markup**: clean semantic HTML, valid JSON-LD, `llms.txt` references, and public READMEs that do not sit behind a login wall.
+6. **Honest boundaries**: states what is unsupported or out of scope. Balanced pages get cited accurately far more often than hype.
 
-### Step 3: Close Accuracy & Citation Gaps
-Map every observed omission or inaccuracy to one concrete fix:
-- **Model didn't know a capability exists** → Add a dedicated, plainly titled section or canonical landing page with concrete usage examples.
-- **Model confused positioning or pricing** → Align the first-paragraph definition and comparison table across homepage, docs, and GitHub README.
-- **Model cited a third-party aggregator instead of your site** → Publish richer primary proof (exact specs, runnable snippets, structured tables) on the canonical URL.
+### 3. Fix Observed Gaps
+Map each miss to one concrete edit:
+- **Model missed a capability** → add a plainly titled section or dedicated canonical page with a real example.
+- **Model misstated pricing or positioning** → align the lead definition and spec table across homepage, docs, and GitHub README.
+- **Model cited a third-party directory instead of your domain** → add deeper primary proof (exact specs, runnable examples, clear tables) on your canonical URL.
 
 ## Output Format
 
-1. **GEO Readiness Summary**: Top 3 blockers preventing accurate AI citation.
-2. **Prompt Panel Matrix**: Reproducible prompts (marked `Executed` with date/engine OR `Proposed Hypothesis`).
-3. **Page-by-Page Citability Edits**: Exact copy blocks (direct-answer lead, spec table, FAQ/boundary notes) ready to ship.
+1. **Top 3 Citation Blockers**: the main reasons models miss or misdescribe the page today.
+2. **Prompt Panel Table**: mark each row `Executed` (with date and engine) or `Proposed Hypothesis`.
+3. **Ready-to-Ship Page Edits**: exact replacement lead copy, spec tables, or boundary notes.
