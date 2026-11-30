@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "slug": "launch-announcement",
+  "version": "1.0.0",
+  "description": "Turn raw PRs, commits, and release notes into plain-language customer changelogs, launch emails, social threads, and internal enablement briefs.",
+  "execution_mode": "instructions_only",
+  "license": "MIT"
+}
